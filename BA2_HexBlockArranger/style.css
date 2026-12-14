@@ -1,0 +1,422 @@
+/* Base Reset & Compact Viewport Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: #281911;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 8px 14px;
+  gap: 8px;
+}
+
+/* Compact Top Bar Header */
+.top-bar {
+  background: #442e16;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: #0f172a;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Controls & Stats Cluster */
+.controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-pill,
+.stat-pill {
+  background: #42281a;
+  border: 1px solid #533c30;
+  border-radius: 8px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.pill-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.piece-select {
+  background: transparent;
+  color: #38bdf8;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.piece-select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+}
+
+.btn-secondary {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* 3-Column Gaming Arena */
+.hex-arena {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  min-height: 0;
+  align-items: stretch;
+}
+
+/* Columns 1 & 2: Inventory Docks */
+.inventory-zone {
+  background: rgba(26, 18, 14, 0.5);
+  border: 1px dashed #583f31;
+  border-radius: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.inventory-zone::-webkit-scrollbar {
+  width: 5px;
+}
+
+.inventory-zone::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+.inventory-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Column 3: Wooden Frame & Target Hex Grid */
+.board-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.board-wrapper {
+  position: relative;
+  background: #281911;
+  border: 10px solid #543310;
+  border-radius: 16px;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.65), 0 10px 26px rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-grid {
+  position: relative;
+  background: #140d0a;
+  border-radius: 8px;
+}
+
+/* Crisp SVG Honeycomb Board Cells */
+.board-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hex-cell-poly {
+  fill: #241812;
+  stroke: #6e472b;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  transition: fill 0.08s ease, stroke 0.08s ease;
+}
+
+/* Live Snap Preview Highlights on SVG Hex Cells */
+.hex-cell-poly.preview-valid {
+  fill: rgba(16, 185, 129, 0.48);
+  stroke: #34d399;
+  stroke-width: 2.4;
+}
+
+.hex-cell-poly.preview-invalid {
+  fill: rgba(239, 68, 68, 0.45);
+  stroke: #f87171;
+  stroke-width: 2.4;
+}
+
+/* Puzzle Pieces (Strict 1:1 Scale with Board Hexagons) */
+.puzzle-piece {
+  position: relative;
+  cursor: grab;
+  z-index: 10;
+  flex-shrink: 0;
+  touch-action: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+}
+
+.puzzle-piece:hover {
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.7)) brightness(1.08);
+}
+
+.puzzle-piece:active {
+  cursor: grabbing;
+}
+
+.puzzle-piece.is-placed {
+  position: absolute;
+  z-index: 20;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* Zero transform scaling so piece geometry matches target hex grid 1:1 */
+.puzzle-piece.is-dragging {
+  position: fixed !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1000 !important;
+  pointer-events: none;
+  opacity: 0.88;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.7));
+}
+
+.hex-block {
+  position: absolute;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle inner highlight for wooden block bevel effect */
+.hex-block::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.3) 100%);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  pointer-events: none;
+}
+
+/* Scaled Wooden Animal Face Details */
+.face-features {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.eye {
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye::after {
+  content: "";
+  width: 2.5px;
+  height: 2.5px;
+  background: #0f172a;
+  border-radius: 50%;
+}
+
+.eye.left { left: 26%; top: 34%; }
+.eye.right { right: 26%; top: 34%; }
+
+.snout {
+  position: absolute;
+  width: 5px;
+  height: 3.5px;
+  background: #0f172a;
+  border-radius: 2px;
+  bottom: 30%;
+}
+
+/* Victory Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  padding-top: 100px;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 22px 26px;
+  width: 90%;
+  max-height: 165px;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.modal-desc {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal-btn {
+  padding: 9px 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.modal-btn-secondary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.modal-btn:hover {
+  filter: brightness(1.1);
+}

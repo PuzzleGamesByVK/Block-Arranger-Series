@@ -1,0 +1,422 @@
+/* Base Reset & Compact Desktop Viewport Setup (Deep Forest Green Palette) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: #06140e;
+  color: #ecfdf5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 8px 14px;
+  gap: 8px;
+}
+
+/* Compact Top Bar Header */
+.top-bar {
+  background: #0c2218;
+  border: 1px solid #1b4332;
+  border-radius: 12px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #10b981, #047857);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+  color: #ecfdf5;
+}
+
+.brand-subtitle {
+  font-size: 0.68rem;
+  color: #6ee7b7;
+  font-weight: 500;
+}
+
+/* Controls & Stats Cluster */
+.controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-pill,
+.stat-pill {
+  background: #06140e;
+  border: 1px solid #1b4332;
+  border-radius: 8px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #52796f;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.pill-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ecfdf5;
+  font-variant-numeric: tabular-nums;
+}
+
+.piece-select {
+  background: transparent;
+  color: #34d399;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.piece-select option {
+  background: #06140e;
+  color: #ecfdf5;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+
+.btn-secondary {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* Perimeter Arena Layout */
+.perimeter-arena {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 268px minmax(180px, 1fr);
+  grid-template-rows: minmax(110px, 1fr) 268px minmax(110px, 1fr);
+  grid-template-areas:
+    "top    top    top"
+    "left   center right"
+    "bottom bottom bottom";
+  gap: 8px;
+  min-height: 0;
+  align-items: stretch;
+  justify-items: stretch;
+}
+
+/* Dock Zones */
+.dock-zone {
+  background: rgba(12, 34, 24, 0.65);
+  border: 1px dashed #1b4332;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: visible;
+}
+
+.dock-top {
+  grid-area: top;
+  max-width: 780px;
+  width: 100%;
+  justify-self: center;
+}
+
+.dock-bottom {
+  grid-area: bottom;
+  max-width: 780px;
+  width: 100%;
+  justify-self: center;
+}
+
+.dock-left {
+  grid-area: left;
+  max-width: 250px;
+  width: 100%;
+  justify-self: end;
+}
+
+.dock-right {
+  grid-area: right;
+  max-width: 250px;
+  width: 100%;
+  justify-self: start;
+}
+
+.dock-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+}
+
+.vertical-dock {
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Center Wooden Board: 6x6 @ 40px per square = 240x240 grid + 4px padding + 24px border = 268x268 */
+.board-center {
+  grid-area: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 268px;
+  height: 268px;
+}
+
+.board-wrapper {
+  position: relative;
+  width: 268px;
+  height: 268px;
+  background: #1a2e22;
+  border: 12px solid #3f2e18;
+  border-radius: 16px;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.7), 0 10px 26px rgba(0, 0, 0, 0.65);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-grid {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  background: #08120d;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.board-svg {
+  display: block;
+  width: 240px;
+  height: 240px;
+}
+
+/* Individual Triangle Cells inside the Board SVG */
+.tri-cell {
+  fill: #0f2118;
+  stroke: #07110c;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  transition: fill 0.08s ease, stroke 0.08s ease;
+}
+
+/* Square Cell Outer Framing Lines on Board */
+.square-frame {
+  fill: none;
+  stroke: #1e3f2f;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+/* Live Snap Preview Highlights on Triangle Cells */
+.tri-cell.preview-valid {
+  fill: rgba(16, 185, 129, 0.42);
+  stroke: #34d399;
+  stroke-width: 1.4;
+}
+
+.tri-cell.preview-invalid {
+  fill: rgba(239, 68, 68, 0.38);
+  stroke: #f87171;
+  stroke-width: 1.4;
+}
+
+/* SVG Puzzle Pieces Styling (Strict 1:1 40px Scale during Drag) */
+.puzzle-piece {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  touch-action: none;
+  pointer-events: none; /* Only painted SVG polygons capture pointer events */
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+}
+
+.puzzle-piece svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.piece-tri {
+  pointer-events: visiblePainted;
+  cursor: grab;
+  stroke-linejoin: round;
+}
+
+.puzzle-piece:hover .piece-tri {
+  filter: brightness(1.08);
+}
+
+.piece-tri:active {
+  cursor: grabbing;
+}
+
+.puzzle-piece.is-placed {
+  position: absolute;
+  z-index: 20;
+}
+
+/* IMPORTANT: No transform: scale() here so piece geometry matches 240x240 grid 1:1 */
+.puzzle-piece.is-dragging {
+  position: fixed !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1000 !important;
+  pointer-events: none !important;
+  opacity: 0.94;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+}
+
+.puzzle-piece.is-dragging .piece-tri {
+  pointer-events: none !important;
+}
+
+.piece-face {
+  pointer-events: none;
+}
+
+/* Victory Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 20, 14, 0.2);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  padding-top: 100px;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: #0c2218;
+  border: 1px solid #1b4332;
+  border-radius: 18px;
+  padding: 22px 26px;
+  width: 90%;
+  max-height: 165px;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #34d399;
+  margin-bottom: 6px;
+}
+
+.modal-desc {
+  font-size: 0.88rem;
+  color: #a7f3d0;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal-btn {
+  padding: 9px 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.modal-btn-alt {
+  background: #143325;
+  border: 1px solid #2d6a4f;
+  color: #6ee7b7;
+}
+
+.modal-btn:hover {
+  filter: brightness(1.12);
+}

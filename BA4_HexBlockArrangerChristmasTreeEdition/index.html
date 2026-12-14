@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hex Block Arranger - Christmas Tree Edition (270 Triangles + Star)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="desktop-app">
+    <!-- Top Control & Stats Header -->
+    <header class="top-bar">
+      <div class="top-left-cluster">
+        <div class="player-input-pill" title="Enter your player name">
+          <label for="playerNameInput" class="pill-label">name :</label>
+          <input
+            type="text"
+            id="playerNameInput"
+            class="player-name-input"
+            value="ChristmasAdmirer"
+            maxlength="29"
+            spellcheck="false"
+            aria-label="Player Name"
+          />
+        </div>
+
+        <div class="brand">
+          <div class="brand-icon">🎄</div>
+          <div>
+            <h1 class="brand-title">Hex Block Arranger</h1>
+            <span class="brand-subtitle">Christmas Tree Edition · 270 Triangles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="control-pill">
+          <label for="pieceCountSelect" class="pill-label">Blocks</label>
+          <select id="pieceCountSelect" class="piece-select">
+            <option value="6" selected>6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+
+        <div class="stat-pill">
+          <span class="pill-label">Time</span>
+          <span id="timerText" class="pill-value">00:00</span>
+        </div>
+
+        <div class="stat-pill">
+          <span class="pill-label">Moves</span>
+          <span id="movesText" class="pill-value">0</span>
+        </div>
+
+        <button id="btnSolve" class="btn btn-secondary">✨ Solve</button>
+        <button id="btnRestartGame" class="btn btn-primary" title="Restart Puzzle">↻</button>
+        <button id="btnNewGame" class="btn btn-primary">New Game</button>
+      </div>
+    </header>
+
+    <!-- Centered CodePen Maximise Preview Prompt Banner -->
+    <div class="maximise-banner-row" aria-label="CodePen Maximise Preview Tip" onclick="this.style.display='none'">
+      <div class="maximise-prompt-badge">
+        <span>Please Press the Maximise Preview codepen button for better gameplay experience</span>
+        <span class="maximise-icon-box" title="Maximise Preview">⤢</span>
+      </div>
+    </div>
+
+    <!-- 3-Column Gaming Arena: 2 Inventory Docking Boards + Center ETHGCT with Bethlehem Star -->
+    <main id="hexArena" class="hex-arena">
+      <!-- Column 1: Left Inventory Docking Board (IDB) -->
+      <section id="leftIdbColumn" class="inventory-zone" aria-label="Left Inventory Docking Board">
+        <div id="dockCol1" class="inventory-container"></div>
+        <div id="leftSceOverlay" class="sce-panel" aria-live="polite"></div>
+      </section>
+
+      <!-- Column 2: Enhanced Target Hex Grid Christmas Tree + Bethlehem Star -->
+      <section class="board-column" aria-label="Enhanced Target Hex Grid Christmas Tree">
+        <div class="board-wrapper">
+          <div id="boardGrid" class="board-grid"></div>
+        </div>
+      </section>
+
+      <!-- Column 3: Right Inventory Docking Board (IDB) -->
+      <section id="rightIdbColumn" class="inventory-zone" aria-label="Right Inventory Docking Board">
+        <div id="dockCol2" class="inventory-container"></div>
+        <div id="rightSceOverlay" class="sce-panel" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Full-screen-to-Apex Golden Bethlehem Star (Player-Solve Only) -->
+  <div id="bethlehemStarFlyer" class="bethlehem-star-flyer" aria-hidden="true">
+    <svg viewBox="0 0 120 120" class="star-flyer-svg">
+      <defs>
+        <radialGradient id="flyerGoldGrad" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFF7B2" />
+          <stop offset="50%" stop-color="#F6D12C" />
+          <stop offset="100%" stop-color="#D97706" />
+        </radialGradient>
+      </defs>
+      <polygon
+        points="60,6 73,41 110,41 80,63 91,99 60,78 29,99 40,63 10,41 47,41"
+        fill="url(#flyerGoldGrad)"
+        stroke="#FFEBAD"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

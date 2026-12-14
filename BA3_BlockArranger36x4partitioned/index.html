@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Block Arranger 36x4 - Triangle Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="desktop-app">
+    <!-- Top Control & Stats Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">📐</div>
+        <div>
+          <h1 class="brand-title">Block Arranger 36×4</h1>
+          <span class="brand-subtitle">144-Triangle Perimeter Edition</span>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="control-pill">
+          <label for="pieceCountSelect" class="pill-label">Blocks</label>
+          <select id="pieceCountSelect" class="piece-select">
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6" selected>6 (Default)</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+
+        <div class="stat-pill">
+          <span class="pill-label">Time</span>
+          <span id="timerText" class="pill-value">00:00</span>
+        </div>
+
+        <div class="stat-pill">
+          <span class="pill-label">Moves</span>
+          <span id="movesText" class="pill-value">0</span>
+        </div>
+
+        <button id="btnSolve" class="btn btn-secondary">✨ Solve</button>
+        <button id="btnRestartGame" class="btn btn-primary" title="Restart Current Puzzle">↻</button>
+        <button id="btnNewGame" class="btn btn-primary">New Game</button>
+      </div>
+    </header>
+
+    <!-- Perimeter Arena: Fixed-Position Center Board Surrounded by 4 Static Docks -->
+    <main class="perimeter-arena">
+      <!-- Top Dock -->
+      <section class="dock-zone dock-top" aria-label="Top Piece Dock">
+        <div id="dockTop" class="dock-container horizontal-dock"></div>
+      </section>
+
+      <!-- Left Dock -->
+      <section class="dock-zone dock-left" aria-label="Left Piece Dock">
+        <div id="dockLeft" class="dock-container vertical-dock"></div>
+      </section>
+
+      <!-- Center Main Wood Board (6x6 squares x 4 triangles = 144 triangle cells @ 40px base) -->
+      <section class="board-center">
+        <div class="board-wrapper">
+          <div id="boardGrid" class="board-grid">
+            <svg id="boardSvg" class="board-svg" width="240" height="240" viewBox="0 0 240 240"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Dock -->
+      <section class="dock-zone dock-right" aria-label="Right Piece Dock">
+        <div id="dockRight" class="dock-container vertical-dock"></div>
+      </section>
+
+      <!-- Bottom Dock -->
+      <section class="dock-zone dock-bottom" aria-label="Bottom Piece Dock">
+        <div id="dockBottom" class="dock-container horizontal-dock"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victoryModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-title">🎉 Puzzle Solved!</div>
+      <p id="victoryDesc" class="modal-desc">Great job! You arranged all 144 triangles perfectly.</p>
+      <div class="modal-actions">
+        <button id="btnModalRestart" class="modal-btn modal-btn-alt" title="Replay Puzzle">↻</button>
+        <button id="btnModalNext" class="modal-btn">Play Next Session</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

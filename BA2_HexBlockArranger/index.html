@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hex Block Arranger - CodePen Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="desktop-app">
+    <!-- Top Control & Stats Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">⬡</div>
+        <div>
+          <h1 class="brand-title">Hex Block Arranger</h1>
+          <span class="brand-subtitle">3-Column Honeycomb Edition</span>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="control-pill">
+          <label for="pieceCountSelect" class="pill-label">Blocks</label>
+          <select id="pieceCountSelect" class="piece-select">
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6" selected>6 (Default)</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+
+        <div class="stat-pill">
+          <span class="pill-label">Time</span>
+          <span id="timerText" class="pill-value">00:00</span>
+        </div>
+
+        <div class="stat-pill">
+          <span class="pill-label">Moves</span>
+          <span id="movesText" class="pill-value">0</span>
+        </div>
+
+        <button id="btnSolve" class="btn btn-secondary">✨ Solve</button>
+        <button id="btnRestartGame" class="btn btn-primary" title="Restart Puzzle">↻</button>
+        <button id="btnNewGame" class="btn btn-primary">New Game</button>
+      </div>
+    </header>
+
+    <!-- 3-Column Gaming Area: 2 Inventory Columns + 1 Target Hex Board Column -->
+    <main class="hex-arena">
+      <!-- Column 1: Left Inventory Dock -->
+      <section class="inventory-zone" aria-label="Inventory Column 1">
+        <div id="dockCol1" class="inventory-container"></div>
+      </section>
+
+      <!-- Column 2: Middle Inventory Dock -->
+      <section class="inventory-zone" aria-label="Inventory Column 2">
+        <div id="dockCol2" class="inventory-container"></div>
+      </section>
+
+      <!-- Column 3: Target Hex Grid (17 rows: odd rows = 6 cells, even rows = 7 cells) -->
+      <section class="board-column" aria-label="Target Hex Board">
+        <div class="board-wrapper">
+          <div id="boardGrid" class="board-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victoryModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-title">🎉 Honeycomb Solved!</div>
+      <p id="victoryDesc" class="modal-desc">Great job! You filled all 110 hex cells.</p>
+      <div class="modal-actions">
+        <button id="btnModalRestart" class="modal-btn modal-btn-secondary" title="Restart">↻</button>
+        <button id="btnModalNext" class="modal-btn">Play Next Session</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

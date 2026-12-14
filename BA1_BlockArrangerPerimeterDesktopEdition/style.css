@@ -1,0 +1,427 @@
+/* Base Reset & Compact Desktop Viewport Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 8px 14px;
+  gap: 8px;
+}
+
+/* Compact Top Bar Header */
+.top-bar {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Controls & Stats Cluster */
+.controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-pill,
+.stat-pill {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.pill-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.piece-select {
+  background: transparent;
+  color: #38bdf8;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.piece-select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+}
+
+.btn-secondary {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* Perimeter Arena Layout: Fixed Grid Tracks prevent layout shift when docks empty */
+.perimeter-arena {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 268px minmax(180px, 1fr);
+  grid-template-rows: minmax(110px, 1fr) 268px minmax(110px, 1fr);
+  grid-template-areas:
+    "top    top    top"
+    "left   center right"
+    "bottom bottom bottom";
+  gap: 8px;
+  min-height: 0;
+  align-items: stretch;
+  justify-items: stretch;
+}
+
+/* Dock Zones */
+.dock-zone {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px dashed #334155;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: visible;
+}
+
+.dock-top {
+  grid-area: top;
+  max-width: 760px;
+  width: 100%;
+  justify-self: center;
+}
+
+.dock-bottom {
+  grid-area: bottom;
+  max-width: 760px;
+  width: 100%;
+  justify-self: center;
+}
+
+.dock-left {
+  grid-area: left;
+  max-width: 240px;
+  width: 100%;
+  justify-self: end;
+}
+
+.dock-right {
+  grid-area: right;
+  max-width: 240px;
+  width: 100%;
+  justify-self: start;
+}
+
+.dock-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+}
+
+.vertical-dock {
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Center Wooden Board: 6x6 @ 40px per cell = 240x240 grid + 4px padding + 24px border = 268x268 */
+.board-center {
+  grid-area: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 268px;
+  height: 268px;
+}
+
+.board-wrapper {
+  position: relative;
+  width: 268px;
+  height: 268px;
+  background: #281911;
+  border: 12px solid #543310;
+  border-radius: 16px;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.65), 0 10px 26px rgba(0, 0, 0, 0.6);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-grid {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: grid;
+  grid-template-columns: repeat(6, 40px);
+  grid-template-rows: repeat(6, 40px);
+  background: #140d0a;
+  border-radius: 6px;
+}
+
+.grid-cell {
+  width: 40px;
+  height: 40px;
+  background: #1e1410;
+  border: 1px solid #140d0a;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: background-color 0.08s ease, box-shadow 0.08s ease;
+}
+
+/* Live Snap Preview Highlights on Grid Cells */
+.grid-cell.preview-valid {
+  background: rgba(16, 185, 129, 0.35);
+  box-shadow: inset 0 0 0 2px #10b981;
+}
+
+.grid-cell.preview-invalid {
+  background: rgba(239, 68, 68, 0.32);
+  box-shadow: inset 0 0 0 2px #ef4444;
+}
+
+/* Puzzle Pieces Styling (Strict 1:1 40px x 40px Scale during Drag) */
+.puzzle-piece {
+  position: relative;
+  cursor: grab;
+  z-index: 10;
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.puzzle-piece:hover {
+  filter: brightness(1.08);
+}
+
+.puzzle-piece:active {
+  cursor: grabbing;
+}
+
+.puzzle-piece.is-placed {
+  position: absolute;
+  z-index: 20;
+}
+
+/* IMPORTANT: No transform: scale() here so piece geometry matches 240x240 grid 1:1 */
+.puzzle-piece.is-dragging {
+  position: fixed !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1000 !important;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+}
+
+.piece-block {
+  position: absolute;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.32), inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scaled Wooden Animal Face Details for 40px Cells */
+.face-features {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye {
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye::after {
+  content: "";
+  width: 3px;
+  height: 3px;
+  background: #0f172a;
+  border-radius: 50%;
+}
+
+.eye.left { left: 22%; top: 28%; }
+.eye.right { right: 22%; top: 28%; }
+
+.snout {
+  position: absolute;
+  width: 5px;
+  height: 4px;
+  background: #0f172a;
+  border-radius: 2px;
+  bottom: 26%;
+}
+
+/* Victory Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  display: flex;
+  /*align-items: center;*/
+  justify-content: center;
+  padding-top: 100px;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 24px 28px;
+  width: 90%;
+  max-height: 150px;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.modal-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.modal-btn {
+  /*width: 100%;*/
+  padding: 10px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.modal-btn:hover {
+  filter: brightness(1.1);
+}
